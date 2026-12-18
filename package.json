@@ -1,10 +1,17 @@
 {
   "name": "bylila-cafe",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "by Lila Cafe Üsküdar — web sitesi ve yönetim paneli",
   "type": "module",
   "private": true,
-  "scripts": { "start": "node server.mjs" },
-  "engines": { "node": ">=20" },
-  "dependencies": { "@netlify/blobs": "^8.1.0" }
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test --experimental-test-module-mocks test/vercel.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@vercel/blob": "^3.0.0"
+  }
 }

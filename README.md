@@ -1,17 +1,18 @@
 # by Lila Cafe · Üsküdar — Web Sitesi ve Yönetim Paneli
 
 Açılış animasyonlu, mobil uyumlu tek sayfalık site + fiyat/görsel yönetim paneli.
-Netlify üzerinde sunucusuz çalışır; menü ve panelden yüklenen görseller **Netlify Blobs**'ta saklanır (ayrı bir veritabanı hesabı gerekmez).
+Vercel üzerinde sunucusuz çalışır; menü ve panelden yüklenen görseller **Vercel Blob**'da saklanır (ayrı bir veritabanı hesabı gerekmez).
 
-## Netlify'da yayına alma
+## Vercel'de yayına alma
 
-1. [app.netlify.com](https://app.netlify.com) → **Add new project → Import an existing project → GitHub** → bu depoyu seçin.
-2. Derleme ayarlarına dokunmayın (`netlify.toml` hepsini tanımlar).
-3. **Environment variables** bölümüne `ADMIN_PASSWORD` ekleyin (panelin ilk parolası, en az 8 karakter).
-4. **Deploy**. Site `https://<ad>.netlify.app` adresinde açılır; panel `/admin` adresindedir.
-5. Kendi alan adınız için: **Domain management → Add a domain**.
+1. [vercel.com/new](https://vercel.com/new) → bu GitHub deposunu **Import** edin. Framework Preset: **Other**; derleme ayarlarına dokunmayın (`vercel.json` hepsini tanımlar).
+2. **Environment Variables** bölümüne `ADMIN_PASSWORD` ekleyin (panelin ilk parolası, en az 8 karakter) ve **Deploy**'a basın.
+3. Proje sayfasında **Storage → Create Database → Blob** ile bir depo oluşturun. Erişim türü olarak **Private** seçin ve depoyu bu projeye bağlayın (Vercel `BLOB_READ_WRITE_TOKEN` değişkenini kendisi ekler).
+4. **Deployments → Redeploy** ile yeniden yayınlayın ki işlev yeni değişkeni görsün.
+5. Site `https://<ad>.vercel.app` adresinde açılır; panel `/admin` adresindedir. Kendi alan adınız için: **Settings → Domains**.
 
 `ADMIN_PASSWORD` yalnızca ilk girişte okunur; sonrasında parola panelden (**Ayarlar → Parola Değiştir**) yönetilir.
+Blob deposu bağlanmadan menü sitede görünür, ancak panel girişi ve kayıtlar çalışmaz.
 
 ## Yerelde çalıştırma
 
@@ -36,9 +37,11 @@ public/                    Site (index.html, css/, js/) ve panel (admin/)
 public/uploads/            Başlangıç ürün görselleri
 lib/api.mjs                API çekirdeği (depolamadan bağımsız)
 lib/seed.mjs               Başlangıç menüsü (ilk kurulumda yüklenir)
-netlify/functions/api.mjs  Netlify işlevi (/api/*, /img/*) — Netlify Blobs
+api/index.js               Vercel işlevi (/api/*, /img/*)
+lib/store-vercel.mjs       Vercel Blob depolama katmanı
 server.mjs                 Yerel sunucu — dosya sistemi
-netlify.toml               Netlify ayarları
+vercel.json                Vercel ayarları ve yönlendirmeler
+test/                      İşlev testleri (npm test)
 ```
 
-Not: Menü ilk kez panelden değiştirildiğinde Blobs'a yazılır; o andan sonra `lib/seed.mjs` kullanılmaz. Yeni depo sürümleri panelden girilen fiyatları ve görselleri etkilemez.
+Not: Menü ilk kez panelden değiştirildiğinde Blob'a yazılır; o andan sonra `lib/seed.mjs` kullanılmaz. Yeni depo sürümleri panelden girilen fiyatları ve görselleri etkilemez.
