@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Yönetim Paneli · by Lila Cafe</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+
+<!-- giriş -->
+<form class="login" id="login" hidden>
+  <div class="logo"><span>by</span>Lila</div>
+  <p>Yönetim Paneli</p>
+  <label>Parola<input type="password" id="loginPw" autocomplete="current-password" required autofocus></label>
+  <button class="btn primary" type="submit">Giriş Yap</button>
+  <p class="err" id="loginErr" role="alert"></p>
+  <a href="/">← Siteye dön</a>
+</form>
+
+<!-- panel -->
+<div class="app" id="app" hidden>
+  <header class="top">
+    <div class="logo"><span>by</span>Lila <small>panel</small></div>
+    <nav class="seg" id="views">
+      <button data-view="products" class="on">Ürünler</button>
+      <button data-view="categories">Kategoriler</button>
+      <button data-view="settings">Ayarlar</button>
+    </nav>
+    <a class="btn ghost" href="/" target="_blank" rel="noopener">Siteyi Gör ↗</a>
+    <button class="btn ghost" id="logout">Çıkış</button>
+  </header>
+
+  <!-- ürünler -->
+  <section class="view" id="v-products">
+    <div class="bar">
+      <select id="fCat" aria-label="Kategori filtresi"></select>
+      <input id="fSearch" type="search" placeholder="Ürün ara…" aria-label="Ürün ara">
+      <span class="grow"></span>
+      <button class="btn" id="bulkBtn">% Toplu Fiyat</button>
+      <button class="btn primary" id="addProduct">+ Yeni Ürün</button>
+    </div>
+    <p class="hint">Fiyatı değiştirmek için kutuya yazıp Enter'a basın veya kutudan çıkın — anında kaydedilir. Görsel eklemek için ürün görseline tıklayın.</p>
+    <div class="list" id="pList"></div>
+  </section>
+
+  <!-- kategoriler -->
+  <section class="view" id="v-categories" hidden>
+    <form class="bar" id="addCat">
+      <input id="newCat" placeholder="Yeni kategori adı" maxlength="60" required>
+      <input id="newCatGroup" placeholder="Bölüm (örn. Tatlılar)" maxlength="40" list="groupList">
+      <datalist id="groupList"></datalist>
+      <button class="btn primary">+ Kategori Ekle</button>
+    </form>
+    <p class="hint">Bölüm, sitede kategorilerin üstünde görünen ana başlıktır (Yiyecekler, Tatlılar…). Aynı bölümü yazdığınız kategoriler birlikte gösterilir.</p>
+    <div class="list" id="cList"></div>
+  </section>
+
+  <!-- ayarlar -->
+  <section class="view" id="v-settings" hidden>
+    <form class="card" id="settingsForm">
+      <h2>Site Bilgileri</h2>
+      <label>Duyuru şeridi <small>(boş bırakılırsa görünmez)</small><input name="announcement" maxlength="300" placeholder="Örn. Pazar günleri canlı fasıl 20:00'de"></label>
+      <label>Slogan<input name="tagline" maxlength="300"></label>
+      <label>Hikâye metni <small>(boş bırakılırsa varsayılan metin görünür)</small><textarea name="about" rows="5" maxlength="1500"></textarea></label>
+      <label>Adres<input name="address" maxlength="300"></label>
+      <div class="row">
+        <label>Açılış<input name="open" type="time"></label>
+        <label>Kapanış<input name="close" type="time"></label>
+      </div>
+      <div class="row">
+        <label>Telefon<input name="phone" maxlength="40"></label>
+        <label>Instagram kullanıcı adı<input name="instagram" maxlength="60"></label>
+      </div>
+      <label>Yol tarifi bağlantısı <small>(isteğe bağlı, Google Haritalar linki)</small><input name="mapUrl" type="url" maxlength="300" placeholder="https://maps.app.goo.gl/…"></label>
+      <button class="btn primary">Kaydet</button>
+    </form>
+    <form class="card" id="pwForm">
+      <h2>Parola Değiştir</h2>
+      <label>Mevcut parola<input name="current" type="password" autocomplete="current-password" required></label>
+      <label>Yeni parola <small>(en az 8 karakter)</small><input name="next" type="password" autocomplete="new-password" minlength="8" required></label>
+      <button class="btn primary">Parolayı Güncelle</button>
+    </form>
+  </section>
+</div>
+
+<!-- ürün düzenleme -->
+<dialog id="pDialog">
+  <form id="pForm" method="dialog">
+    <h2 id="pTitle">Ürün</h2>
+    <div class="imgbox">
+      <div class="thumb big" id="pPreview"></div>
+      <div>
+        <label class="btn" for="pFile">Görsel Seç</label>
+        <input type="file" id="pFile" accept="image/jpeg,image/png,image/webp" hidden>
+        <button class="btn danger-ghost" type="button" id="pImgRemove">Görseli Kaldır</button>
+        <small>JPG, PNG veya WEBP. Görsel otomatik küçültülür.</small>
+      </div>
+    </div>
+    <label>Ürün adı<input name="name" maxlength="100" required></label>
+    <label>Açıklama<textarea name="desc" rows="2" maxlength="400"></textarea></label>
+    <div class="row">
+      <label>Fiyat (₺)<input name="price" type="number" min="0" step="0.01" inputmode="decimal" required></label>
+      <label>Kategori<select name="categoryId" required></select></label>
+    </div>
+    <div class="row">
+      <label>Etiket <small>(isteğe bağlı: Yeni, Favori…)</small><input name="badge" maxlength="20"></label>
+      <label class="check"><input name="visible" type="checkbox"> Sitede göster</label>
+    </div>
+    <div class="actions">
+      <button class="btn danger-ghost" type="button" id="pDelete">Ürünü Sil</button>
+      <span class="grow"></span>
+      <button class="btn" type="button" id="pCancel">Vazgeç</button>
+      <button class="btn primary" type="submit">Kaydet</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- toplu fiyat -->
+<dialog id="bDialog">
+  <form id="bForm" method="dialog">
+    <h2>Toplu Fiyat Güncelle</h2>
+    <label>Kategori<select name="categoryId"></select></label>
+    <div class="row">
+      <label>Değişim (%) <small>zam için 10, indirim için -10</small><input name="percent" type="number" step="0.1" required></label>
+      <label>Yuvarlama<select name="round"><option value="5">5 ₺'ye</option><option value="10">10 ₺'ye</option><option value="1">1 ₺'ye</option></select></label>
+    </div>
+    <p class="hint" id="bPreview"></p>
+    <div class="actions"><span class="grow"></span>
+      <button class="btn" type="button" id="bCancel">Vazgeç</button>
+      <button class="btn primary" type="submit">Uygula</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="/admin/admin.js" defer></script>
+</body>
+</html>

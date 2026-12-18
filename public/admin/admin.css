@@ -1,0 +1,83 @@
+:root{--night:#24122e;--plum:#5b2f6e;--lila:#b79cd6;--lila-50:#f4eefa;--erguvan:#c2569b;--cream:#faf5ec;--ink:#2a1533;--muted:#6f5c78;--line:#e3d9ea;--red:#b3324a;--green:#2f8f5b}
+*{box-sizing:border-box}
+body{margin:0;font:400 15px/1.5 "Jost",system-ui,sans-serif;color:var(--ink);background:var(--cream)}
+[hidden]{display:none!important}
+.grow{flex:1}
+.logo{font:italic 500 1.9rem/1 "Cormorant Garamond",Georgia,serif}
+.logo span{font-size:.55em;margin-right:.2em;opacity:.7}
+.logo small{font:500 .62rem "Jost",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--erguvan);margin-left:6px}
+input,select,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;width:100%;min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--lila);outline-offset:1px;border-color:var(--plum)}
+label{display:grid;gap:6px;font-size:.82rem;font-weight:500;color:var(--plum)}
+label small,.imgbox small{font-weight:400;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 16px;border-radius:10px;font:500 .88rem "Jost",sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--plum)}
+.btn.primary{background:var(--night);border-color:var(--night);color:#fff}
+.btn.primary:hover{background:var(--plum)}
+.btn.ghost{background:none}
+.btn.danger-ghost{color:var(--red);border-color:transparent;background:none}
+.btn.danger-ghost:hover{border-color:var(--red)}
+.btn.icon{padding:8px 10px}
+.btn:disabled{opacity:.4;cursor:default}
+
+.login{max-width:340px;margin:12vh auto;padding:36px 30px;background:#fff;border:1px solid var(--line);border-radius:20px;display:grid;gap:16px;text-align:center;box-shadow:0 30px 60px -30px rgba(36,18,46,.35)}
+.login .logo{font-size:3rem}
+.login p{margin:0;letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;color:var(--muted)}
+.login label{text-align:left}
+.login a{font-size:.85rem;color:var(--muted)}
+.err{color:var(--red)!important;letter-spacing:0!important;text-transform:none!important;font-size:.88rem!important;min-height:1.2em}
+
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px clamp(14px,4vw,40px);background:rgba(250,245,236,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:3px;margin:0 auto}
+.seg button{border:0;background:none;padding:8px 16px;border-radius:9px;font:500 .88rem "Jost",sans-serif;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--night);color:#fff}
+.view{max-width:1000px;margin:0 auto;padding:22px clamp(14px,4vw,40px) 80px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar select,.bar input{width:auto;flex:1 1 180px;max-width:280px}
+.hint{color:var(--muted);font-size:.85rem;margin:12px 0}
+.list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:10px}
+.group{margin:18px 0 2px;font:italic 500 1.5rem "Cormorant Garamond",serif;color:var(--plum)}
+.rowi{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+.rowi.off{opacity:.55}
+.thumb{flex:none;width:52px;height:52px;border-radius:10px;background:var(--lila-50) center/cover no-repeat;border:1px dashed var(--lila);display:grid;place-items:center;color:var(--plum);font-size:1.2rem;cursor:pointer;padding:0}
+.thumb.has{border-style:solid}
+.thumb.big{width:120px;height:120px;border-radius:60px 60px 12px 12px;cursor:default}
+.rowi .info{flex:1;min-width:0}
+.rowi .info b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rowi .info span{display:block;color:var(--muted);font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pricebox{display:flex;align-items:center;gap:4px;flex:none}
+.pricebox input{width:92px;text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.pricebox input.saved{border-color:var(--green);background:#eefaf2}
+.switch{flex:none;position:relative;width:40px;height:24px}
+.switch input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0}
+.switch i{position:absolute;inset:0;border-radius:99px;background:#d6cbdc;transition:.2s;pointer-events:none}
+.switch i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.switch input:checked+i{background:var(--green)}
+.switch input:checked+i::after{transform:translateX(16px)}
+.switch input:focus-visible+i{outline:2px solid var(--plum);outline-offset:2px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:14px;margin-bottom:20px}
+.card h2,dialog h2{margin:0;font:italic 500 1.7rem "Cormorant Garamond",serif}
+.card .btn{justify-self:start}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.check{display:flex;align-items:center;gap:8px;padding:10px 0;font-size:.92rem}
+.check input{width:18px;height:18px}
+dialog{border:0;border-radius:20px;padding:0;width:min(560px,calc(100vw - 24px));box-shadow:0 40px 80px -30px rgba(36,18,46,.6);color:var(--ink)}
+dialog::backdrop{background:rgba(36,18,46,.55);backdrop-filter:blur(3px)}
+dialog form{padding:24px;display:grid;gap:14px}
+.imgbox{display:flex;gap:18px;align-items:center}
+.imgbox>div:last-child{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.imgbox small{flex-basis:100%}
+.actions{display:flex;gap:8px;align-items:center;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--night);color:#fff;padding:12px 20px;border-radius:12px;opacity:0;transition:.3s;z-index:99;max-width:90vw;font-size:.92rem}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.toast.bad{background:var(--red)}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+@media (max-width:640px){
+  input,select,textarea{font-size:16px}
+  .btn{min-height:42px}
+  .seg{order:9;width:100%;margin:0}.seg button{flex:1;padding:8px 6px}
+  .top .logo{margin-right:auto}
+  .rowi{flex-wrap:wrap}.rowi .info{flex-basis:calc(100% - 70px)}
+  .rowi .pricebox{margin-left:64px}.rowi .switch{margin-left:auto}
+  .row{grid-template-columns:1fr}
+}
